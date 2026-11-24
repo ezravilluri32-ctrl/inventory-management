@@ -1,0 +1,112 @@
+.os-feature-placeholder {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: center;
+  color: var(--os-ink);
+  background:
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+    var(--os-paper);
+  background-attachment: fixed;
+  font-family: var(--font-shop);
+}
+
+.os-feature-placeholder__card {
+  width: min(100%, 520px);
+  padding: clamp(28px, 7vw, 52px);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.os-feature-placeholder__mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  place-items: center;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 850;
+  background: linear-gradient(145deg, #f97316, #ea580c);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+}
+
+.os-feature-placeholder__eyebrow {
+  margin: 0 0 8px;
+  color: var(--os-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.os-feature-placeholder h1 {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 40px);
+  letter-spacing: -0.05em;
+}
+
+.os-feature-placeholder__description {
+  margin: 12px 0 28px;
+  color: var(--os-muted);
+  line-height: 1.65;
+}
+
+.os-feature-placeholder__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 18px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(234, 88, 12, 0.28);
+}
+
+.os-feature-placeholder__link:focus-visible {
+  outline: 3px solid rgba(139, 92, 246, 0.45);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .os-feature-placeholder,
+body[data-theme="dark"] .os-feature-placeholder {
+  color: #f8fafc;
+  background:
+    radial-gradient(ellipse at 50% -5%, rgba(234, 88, 12, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 95% 15%, rgba(249, 115, 22, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 85%, rgba(139, 92, 246, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 105%, rgba(14, 11, 24, 0.95) 0%, transparent 70%),
+    #080612;
+  background-attachment: fixed;
+}
+
+html[data-theme="dark"] .os-feature-placeholder__card,
+body[data-theme="dark"] .os-feature-placeholder__card {
+  background: rgba(14, 11, 24, 0.82);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="dark"] .os-feature-placeholder h1,
+body[data-theme="dark"] .os-feature-placeholder h1 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .os-feature-placeholder__description,
+html[data-theme="dark"] .os-feature-placeholder__eyebrow,
+body[data-theme="dark"] .os-feature-placeholder__description,
+body[data-theme="dark"] .os-feature-placeholder__eyebrow {
+  color: #94a3b8;
+}

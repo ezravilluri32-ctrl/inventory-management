@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-shop-ink: #1e1b2e;
+  --color-shop-muted: #6e6784;
+  --color-shop-paper: #faf8fd;
+  --color-shop-surface: #ffffff;
+  --color-shop-orange: #ea580c;
+  --color-shop-lavender: #8b5cf6;
+  --color-shop-red: #ef4444;
+  --color-shop-green: #ea580c;
+  --color-shop-lime: #a78bfa;
+  --color-shop-border: rgba(139, 92, 246, 0.14);
+  --font-shop: "Inter", "Noto Sans Telugu", system-ui, sans-serif;
+  --radius-shop-card: 18px;
+}

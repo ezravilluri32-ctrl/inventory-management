@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Permissions-Policy" content="unload=*" />
+    <script>
+      // Permissions Policy & Lifecycle polyfill:
+      // Modern browsers deprecate the legacy 'unload' event in favor of 'pagehide' / 'visibilitychange'.
+      // Safely intercept 'unload' listeners from extensions or host hooks to prevent Permissions Policy violation errors.
+      ;(function () {
+        if (typeof EventTarget === 'undefined') return
+        var origAdd = EventTarget.prototype.addEventListener
+        var origRemove = EventTarget.prototype.removeEventListener
+        EventTarget.prototype.addEventListener = function (type, listener, options) {
+          if (type === 'unload') {
+            return origAdd.call(this, 'pagehide', listener, options)
+          }
+          return origAdd.call(this, type, listener, options)
+        }
+        EventTarget.prototype.removeEventListener = function (type, listener, options) {
+          if (type === 'unload') {
+            return origRemove.call(this, 'pagehide', listener, options)
+          }
+          return origRemove.call(this, type, listener, options)
+        }
+        try {
+          Object.defineProperty(window, 'onunload', {
+            get: function () {
+              return null
+            },
+            set: function (fn) {
+              if (typeof fn === 'function') {
+                window.addEventListener('pagehide', fn)
+              }
+            },
+            configurable: true,
+          })
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="C Vasundhara Departmental Stores — Offline-ready business workspace for billing, inventory, and customer ledger in K.Kotapadu."
+    />
+    <meta name="theme-color" content="#f5f7f4" />
+    <link rel="canonical" href="https://vasundharakiranastores.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vasundharakiranastores.com/" />
+    <meta property="og:title" content="C Vasundhara Departmental Stores — Business OS and Store" />
+    <meta
+      property="og:description"
+      content="Offline-ready business workspace for billing, inventory, and customer ledger for C Vasundhara Departmental Stores, K.Kotapadu."
+    />
+    <meta property="og:image" content="/icon.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://vasundharakiranastores.com/" />
+    <meta name="twitter:title" content="C Vasundhara Departmental Stores — Business OS and Store" />
+    <meta
+      name="twitter:description"
+      content="Offline-ready business workspace for billing, inventory, and customer ledger for C Vasundhara Departmental Stores, K.Kotapadu."
+    />
+    <meta name="twitter:image" content="/icon.svg" />
+
+    <title>C Vasundhara Departmental Stores — Business OS</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
